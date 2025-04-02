@@ -1,0 +1,15 @@
+.suggestions {
+  padding: 80px 120px;
+}
+
+@media (max-width: 900px) {
+  .suggestions {
+    padding: 30px 70px;
+  }
+}
+
+@media (max-width: 600px) {
+  .suggestions {
+    padding: 25px 50px;
+  }
+}

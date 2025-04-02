@@ -1,0 +1,8 @@
+.card {
+  background: linear-gradient(135deg, #e84d70 0%, #a337f6 53%, #28a7ed 100%);
+  padding-top: 40px;
+}
+
+.customTypography {
+  margin-bottom: 0 !important; /* Força a aplicação do estilo */
+}

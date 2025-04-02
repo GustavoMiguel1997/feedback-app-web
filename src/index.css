@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #f7f8fd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background);
+}

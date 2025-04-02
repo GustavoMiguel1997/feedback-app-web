@@ -1,20 +1,15 @@
 import { ConfigProvider } from 'antd';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 
-function Root() {
-  return <h1>ALO</h1>;
-}
+import { routes } from '@/features/routes';
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    Component: Root,
-  },
-]);
+import { theme } from './antTheme';
+
+const router = createBrowserRouter([{ path: '/', children: [...routes] }]);
 
 export function Providers() {
   return (
-    <ConfigProvider theme={{}}>
+    <ConfigProvider theme={theme}>
       <RouterProvider router={router} />
     </ConfigProvider>
   );
