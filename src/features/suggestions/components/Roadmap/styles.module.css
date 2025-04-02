@@ -1,0 +1,15 @@
+.block {
+  margin-bottom: 16px;
+}
+
+.button {
+  padding: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  list-style: none;
+}

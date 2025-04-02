@@ -1,15 +1,13 @@
 .suggestions {
-  padding: 80px 120px;
+  padding: 60px 100px;
 }
 
-@media (max-width: 900px) {
-  .suggestions {
-    padding: 30px 70px;
-  }
+.items > div {
+  flex: 1;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 766px) {
   .suggestions {
-    padding: 25px 50px;
+    padding: 25px 40px;
   }
 }

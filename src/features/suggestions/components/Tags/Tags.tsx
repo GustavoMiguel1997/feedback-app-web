@@ -1,26 +1,26 @@
-import { Tag, Card, Flex } from 'antd';
-
-import styles from './styles.module.css';
+import { Button, Card, Flex } from 'antd';
 
 interface Props {
   tags: { id: string; label: string }[];
   actived: string;
+  onClick: (id: string) => void;
 }
 
-export function Tags({ tags, actived }: Props) {
+export function Tags({ tags, actived, onClick }: Props) {
   return (
     <Card>
       <ul>
         <Flex wrap gap={10}>
           {tags.map((tag) => (
             <li key={tag.id}>
-              <Tag
-                className={styles.tag}
-                color={actived === tag.id ? '#4661E6' : '#F2F4FF'}
-                onClick={() => console.log('CLICK')}
+              <Button
+                type={tag.id === actived ? 'primary' : 'default'}
+                onClick={() => {
+                  onClick(tag.id);
+                }}
               >
                 {tag.label}
-              </Tag>
+              </Button>
             </li>
           ))}
         </Flex>
