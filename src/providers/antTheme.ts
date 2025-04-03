@@ -1,6 +1,6 @@
 import { ThemeConfig } from 'antd';
 
-const colors = {
+export const colors = {
   purple: '#AD1FEA',
   blue: '#4661E6',
   darkBlue: '#373F68',
@@ -26,6 +26,10 @@ const token: ThemeConfig['token'] = {
   colorPrimary: colors.blue,
   colorText: colors.darkBlue,
   colorTextSecondary: colors.leadGray,
+  colorBgBase: colors.white,
+
+  controlHeight: 48,
+  paddingSM: 20,
 };
 
 const components: ThemeConfig['components'] = {
@@ -37,9 +41,9 @@ const components: ThemeConfig['components'] = {
     defaultColor: token.colorPrimary,
     colorBorder: 'transparent',
     colorText: colors.white,
-    fontWeight: 600,
-
     colorLink: token.colorPrimary,
+
+    fontWeight: 600,
   },
   Typography: {
     titleMarginBottom: 6,
@@ -47,6 +51,18 @@ const components: ThemeConfig['components'] = {
   },
   Grid: {
     margin: 0,
+  },
+
+  Select: {
+    borderRadius: 5,
+    colorBorder: 'transparent',
+    controlHeight: 48,
+    colorBgContainer: colors.gray,
+    optionSelectedBg: 'transparent',
+    optionSelectedColor: colors.darkBlue,
+    optionSelectedFontWeight: 400,
+    optionPadding: '12px 24px',
+    selectorBg: colors.gray,
   },
 };
 

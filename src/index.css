@@ -63,3 +63,12 @@ ol {
 .flex-1 {
   flex: 1;
 }
+
+.ant-select-dropdown {
+  padding: 0;
+}
+
+.ant-select-dropdown .ant-select-item:hover {
+  background-color: transparent;
+  color: #ad1fea !important;
+}
