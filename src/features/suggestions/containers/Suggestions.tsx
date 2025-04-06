@@ -2,10 +2,13 @@ import { Row, Col, Flex, Grid } from 'antd';
 
 import styles from './styles.module.css';
 
-import { Header } from '../components/Header/Header';
-import { InfoCard } from '../components/InfoCard/InfoCard';
-import { Roadmap } from '../components/Roadmap/Roadmap';
-import { Tags } from '../components/Tags/Tags';
+import {
+  Header,
+  InfoCard,
+  Roadmap,
+  Tags,
+  EmptyFeedbackList,
+} from '../components';
 
 const { useBreakpoint } = Grid;
 
@@ -24,20 +27,23 @@ export function Suggestions() {
   function handleClick() {}
 
   return (
-    <Row gutter={26} className={styles.suggestions}>
-      <Col span={6} lg={6} md={8} sm={24} xs={0}>
+    <Row className={styles.suggestions} gutter={[26, 26]}>
+      <Col xl={5} lg={6} md={24} sm={24} xs={0}>
         <Flex
           className={styles.items}
-          vertical={screen.md}
-          gap={screen.md ? 12 : 26}
+          vertical={screen.lg}
+          gap={screen.md ? 26 : 12}
         >
           <InfoCard />
           <Tags tags={TAGS_MOCK} actived="1" onClick={handleClick} />
           <Roadmap />
         </Flex>
       </Col>
-      <Col span={18} lg={18} md={16} sm={24} xs={24}>
-        <Header />
+      <Col xl={19} lg={18} md={24} sm={24} xs={24}>
+        <Flex vertical gap={screen.md ? 26 : 12}>
+          <Header />
+          <EmptyFeedbackList />
+        </Flex>
       </Col>
     </Row>
   );

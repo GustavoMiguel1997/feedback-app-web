@@ -1,38 +1,48 @@
-import { Select as AntSelect } from 'antd';
+import { Select as AntdSelect } from 'antd';
 import { DefaultOptionType } from 'antd/es/select';
 import { useMemo } from 'react';
 
 import ArrowDownIcon from '@/assets/shared/icon-arrow-down.svg';
 import CheckIcon from '@/assets/shared/icon-check.svg';
 
-import { styles } from './styles';
+import { optionStyle } from './styles';
+import './style.css';
 
 interface Props {
-  width?: number;
   defaultValue?: string;
   options: DefaultOptionType[];
+  prefix?: React.ReactNode;
+  isTransparent?: boolean;
+  width?: number | 'auto';
   onSelect: (value: string, option: DefaultOptionType) => void;
 }
 
 export function Select({
-  width = 200,
   defaultValue,
   options,
+  width = 'auto',
+  prefix,
+  isTransparent,
   onSelect,
 }: Props) {
-  const optionsWithCustomStyle = useMemo(() => {
-    return options.map((option) => ({
-      ...option,
-      style: {
-        ...styles,
-      },
-    }));
-  }, [options]);
+  const optionsWithCustomStyle = useMemo(
+    () =>
+      options.map((option) => ({
+        ...option,
+        style: {
+          ...optionStyle,
+        },
+      })),
+    [options],
+  );
 
   return (
-    <AntSelect
+    <AntdSelect
+      className={isTransparent ? 'transparentSelect' : ''}
+      variant={isTransparent ? 'borderless' : 'filled'}
       style={{ width }}
       defaultValue={defaultValue}
+      prefix={prefix}
       menuItemSelectedIcon={<CheckIcon />}
       suffixIcon={<ArrowDownIcon />}
       options={optionsWithCustomStyle}

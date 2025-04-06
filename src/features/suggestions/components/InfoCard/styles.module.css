@@ -3,6 +3,11 @@
   padding-top: 40px;
 }
 
+.card h2 {
+  color: #fff;
+}
+
 .customTypography {
-  margin-bottom: 0 !important; /* Força a aplicação do estilo */
+  margin-bottom: 0 !important;
+  color: #fff;
 }

@@ -42,15 +42,22 @@ const components: ThemeConfig['components'] = {
     colorBorder: 'transparent',
     colorText: colors.white,
     colorLink: token.colorPrimary,
+    controlHeight: 44,
+
+    colorPrimary: colors.purple,
+    colorPrimaryHover: '#be45f1',
 
     fontWeight: 600,
   },
+
   Typography: {
     titleMarginBottom: 6,
     colorTextDescription: colors.darkGray,
   },
+
   Grid: {
     margin: 0,
+    padding: 0,
   },
 
   Select: {

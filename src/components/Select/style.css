@@ -1,0 +1,12 @@
+.transparentSelect .ant-select-selector {
+  color: #f2f4ff;
+}
+
+.transparentSelect .ant-select-selection-item {
+  color: #f2f4ff !important;
+  font-weight: bold;
+}
+
+.transparentSelect path {
+  stroke: #f2f4ff;
+}

@@ -6,7 +6,7 @@
   flex: 1;
 }
 
-@media (max-width: 766px) {
+@media (max-width: 992px) {
   .suggestions {
     padding: 25px 40px;
   }
