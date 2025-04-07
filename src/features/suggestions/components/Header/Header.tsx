@@ -2,7 +2,6 @@ import { Button, Card, Flex, Typography, Grid } from 'antd';
 
 import SuggestionIcon from '@/assets/suggestions/icon-suggestions.svg';
 import { Select } from '@/components/Select/Select';
-import { colors } from '@/providers/antTheme';
 
 import styles from './styles.module.css';
 
@@ -21,7 +20,7 @@ export function Header() {
   const screen = useBreakpoint();
 
   return (
-    <Card className={styles.card} style={{ backgroundColor: colors.darkBlue }}>
+    <Card className={styles.card}>
       <Flex align="center" gap={12}>
         {screen.sm && (
           <>

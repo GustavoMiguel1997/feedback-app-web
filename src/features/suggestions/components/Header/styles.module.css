@@ -1,3 +1,11 @@
+.card {
+  background-color: var(--overlay);
+}
+
+.card > div {
+  padding: 16px !important; /* Ver uma solução melhor para sobreescrever o padding body do card */
+}
+
 .card h3 {
   color: #fff;
   margin: 0;

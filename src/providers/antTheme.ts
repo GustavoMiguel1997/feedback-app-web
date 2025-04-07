@@ -1,16 +1,21 @@
 import { ThemeConfig } from 'antd';
 
 export const colors = {
-  purple: '#AD1FEA',
-  blue: '#4661E6',
-  darkBlue: '#373F68',
-  white: '#FFFFFF',
-  ice: '#F2F4FF',
-  gray: '#F7F8FD',
-  leadGray: '#3A4374',
-  darkGray: '#647196',
-  orange: '#F49F85',
-  lightBlue: '#62BCFA',
+  primary: '#AD1FEA', // purple
+  accent: '#4661E6', // blue (secundária)
+  action: '#62BCFA', // lightBlue (ações menores)
+
+  background: '#F7F8FD', // gray (background secundário)
+  surface: '#F2F4FF', // ice (cards, containers)
+  base: '#FFFFFF', // white (background base)
+  overlay: '#373F68', // darkBlue (área densa)
+
+  text: '#373F68', // darkBlue (texto principal)
+  textSecondary: '#3A4374', // leadGray
+  textMuted: '#647196', // darkGray (usado em texto desabilitado, por exemplo)
+
+  onPrimary: '#FFFFFF', // texto em cima do primary
+  warning: '#F49F85', // orange
 };
 
 const token: ThemeConfig['token'] = {
@@ -23,10 +28,10 @@ const token: ThemeConfig['token'] = {
 
   borderRadius: 10,
 
-  colorPrimary: colors.blue,
-  colorText: colors.darkBlue,
-  colorTextSecondary: colors.leadGray,
-  colorBgBase: colors.white,
+  colorPrimary: colors.accent,
+  colorText: colors.text,
+  colorTextSecondary: colors.textSecondary,
+  colorBgBase: colors.base,
 
   controlHeight: 48,
   paddingSM: 20,
@@ -34,17 +39,17 @@ const token: ThemeConfig['token'] = {
 
 const components: ThemeConfig['components'] = {
   Button: {
-    defaultBg: colors.ice,
-    defaultHoverBg: colors.ice,
-    defaultHoverBorderColor: colors.blue,
+    defaultBg: colors.surface,
+    defaultHoverBg: colors.surface,
+    defaultHoverBorderColor: colors.accent,
     defaultHoverColor: token.colorPrimary,
     defaultColor: token.colorPrimary,
     colorBorder: 'transparent',
-    colorText: colors.white,
+    colorText: colors.base,
     colorLink: token.colorPrimary,
     controlHeight: 44,
 
-    colorPrimary: colors.purple,
+    colorPrimary: colors.primary,
     colorPrimaryHover: '#be45f1',
 
     fontWeight: 600,
@@ -52,7 +57,7 @@ const components: ThemeConfig['components'] = {
 
   Typography: {
     titleMarginBottom: 6,
-    colorTextDescription: colors.darkGray,
+    colorTextDescription: colors.textMuted,
   },
 
   Grid: {
@@ -64,12 +69,12 @@ const components: ThemeConfig['components'] = {
     borderRadius: 5,
     colorBorder: 'transparent',
     controlHeight: 48,
-    colorBgContainer: colors.gray,
+    colorBgContainer: colors.background,
     optionSelectedBg: 'transparent',
-    optionSelectedColor: colors.darkBlue,
+    optionSelectedColor: colors.overlay,
     optionSelectedFontWeight: 400,
     optionPadding: '12px 24px',
-    selectorBg: colors.gray,
+    selectorBg: colors.background,
   },
 };
 

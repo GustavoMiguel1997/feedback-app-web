@@ -1,0 +1,17 @@
+:root {
+  --primary: #ad1fea;
+  --accent: #4661e6;
+  --action: #62bcfa;
+
+  --background: #f7f8fd;
+  --surface: #f2f4ff;
+  --base: #ffffff;
+  --overlay: #373f68;
+
+  --text: #373f68;
+  --text-secondary: #3a4374;
+  --text-muted: #647196;
+
+  --on-primary: #ffffff;
+  --warning: #f49f85;
+}

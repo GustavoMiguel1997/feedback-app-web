@@ -1,6 +1,4 @@
-:root {
-  --background: #f7f8fd;
-}
+@import url('./tokens.css');
 
 * {
   box-sizing: border-box;
