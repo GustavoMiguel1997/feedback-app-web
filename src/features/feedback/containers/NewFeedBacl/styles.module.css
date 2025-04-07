@@ -1,0 +1,17 @@
+.form {
+  background-color: var(--base);
+  border-radius: 8px;
+  padding: 48px;
+  position: relative;
+  width: 540px;
+}
+
+.form label {
+  font-weight: 600;
+}
+
+.form .ant-typography-secondary {
+  background-color: red;
+  margin-bottom: 0 !important;
+  font-size: 14px;
+}

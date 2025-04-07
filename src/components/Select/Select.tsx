@@ -13,7 +13,7 @@ interface Props {
   options: DefaultOptionType[];
   prefix?: React.ReactNode;
   isTransparent?: boolean;
-  width?: number | 'auto';
+  width?: number | 'auto' | '100%';
   onSelect: (value: string, option: DefaultOptionType) => void;
 }
 

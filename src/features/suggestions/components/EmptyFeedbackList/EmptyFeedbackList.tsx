@@ -4,7 +4,11 @@ import EmptyIcon from '@/assets/suggestions/illustration-empty.svg';
 
 const { Title, Paragraph } = Typography;
 
-export function EmptyFeedbackList() {
+interface Props {
+  onAddNewFeedback: () => void;
+}
+
+export function EmptyFeedbackList({ onAddNewFeedback }: Props) {
   return (
     <Card>
       <Flex
@@ -24,7 +28,9 @@ export function EmptyFeedbackList() {
             We love hearing about new ideas to improve our app.
           </Paragraph>
         </Flex>
-        <Button type="primary">+ Add Feedback</Button>
+        <Button type="primary" onClick={onAddNewFeedback}>
+          + Add Feedback
+        </Button>
       </Flex>
     </Card>
   );

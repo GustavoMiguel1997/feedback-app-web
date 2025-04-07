@@ -16,7 +16,11 @@ const OPTIONS_MOCK = [
   { value: '4', label: 'Least Comments' },
 ];
 
-export function Header() {
+interface Props {
+  onAddNewFeedback: () => void;
+}
+
+export function Header({ onAddNewFeedback }: Props) {
   const screen = useBreakpoint();
 
   return (
@@ -36,7 +40,11 @@ export function Header() {
           options={OPTIONS_MOCK}
           onSelect={() => {}}
         />
-        <Button type="primary" style={{ marginLeft: 'auto' }}>
+        <Button
+          type="primary"
+          style={{ marginLeft: 'auto' }}
+          onClick={onAddNewFeedback}
+        >
           + Add Feedback
         </Button>
       </Flex>

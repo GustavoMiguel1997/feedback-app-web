@@ -65,11 +65,18 @@ const components: ThemeConfig['components'] = {
     padding: 0,
   },
 
+  Input: {
+    borderRadius: 5,
+    colorBgContainer: colors.background,
+    colorBorder: 'transparent',
+  },
+
+  Form: { fontSize: 14 },
+
   Select: {
     borderRadius: 5,
     colorBorder: 'transparent',
     controlHeight: 48,
-    colorBgContainer: colors.background,
     optionSelectedBg: 'transparent',
     optionSelectedColor: colors.overlay,
     optionSelectedFontWeight: 400,

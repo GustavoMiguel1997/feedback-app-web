@@ -1,4 +1,5 @@
 import { Row, Col, Flex, Grid } from 'antd';
+import { useNavigate } from 'react-router';
 
 import styles from './styles.module.css';
 
@@ -23,8 +24,13 @@ const TAGS_MOCK = [
 
 export function Suggestions() {
   const screen = useBreakpoint();
+  const navigate = useNavigate();
 
   function handleClick() {}
+
+  function handleAddFeedback() {
+    void navigate('/new-feedback');
+  }
 
   return (
     <Row className={styles.suggestions} gutter={[26, 26]}>
@@ -41,8 +47,8 @@ export function Suggestions() {
       </Col>
       <Col xl={19} lg={18} md={24} sm={24} xs={24}>
         <Flex vertical gap={screen.md ? 26 : 12}>
-          <Header />
-          <EmptyFeedbackList />
+          <Header onAddNewFeedback={handleAddFeedback} />
+          <EmptyFeedbackList onAddNewFeedback={handleAddFeedback} />
         </Flex>
       </Col>
     </Row>
