@@ -2,6 +2,7 @@ import { ThemeConfig } from 'antd';
 
 export const colors = {
   primary: '#AD1FEA', // purple
+  secondary: '#3A4374',
   accent: '#4661E6', // blue (secundária)
   action: '#62BCFA', // lightBlue (ações menores)
 
@@ -16,6 +17,7 @@ export const colors = {
 
   onPrimary: '#FFFFFF', // texto em cima do primary
   warning: '#F49F85', // orange
+  danger: '#D73737',
 };
 
 const token: ThemeConfig['token'] = {
@@ -32,6 +34,12 @@ const token: ThemeConfig['token'] = {
   colorText: colors.text,
   colorTextSecondary: colors.textSecondary,
   colorBgBase: colors.base,
+  colorFillSecondary: colors.background,
+  colorFillTertiary: colors.background,
+
+  blue: colors.secondary,
+  purple: colors.primary,
+  red: colors.danger,
 
   controlHeight: 48,
   paddingSM: 20,
@@ -48,6 +56,7 @@ const components: ThemeConfig['components'] = {
     colorText: colors.base,
     colorLink: token.colorPrimary,
     controlHeight: 44,
+    fontSize: 14,
 
     colorPrimary: colors.primary,
     colorPrimaryHover: '#be45f1',
@@ -75,7 +84,7 @@ const components: ThemeConfig['components'] = {
 
   Select: {
     borderRadius: 5,
-    colorBorder: 'transparent',
+    colorBorder: '',
     controlHeight: 48,
     optionSelectedBg: 'transparent',
     optionSelectedColor: colors.overlay,

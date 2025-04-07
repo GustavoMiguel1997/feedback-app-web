@@ -70,3 +70,8 @@ ol {
   background-color: transparent;
   color: #ad1fea !important;
 }
+
+.ant-btn-icon {
+  display: flex;
+  align-items: center;
+}
