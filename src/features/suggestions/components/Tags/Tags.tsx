@@ -15,6 +15,8 @@ export function Tags({ tags, actived, onClick }: Props) {
             <li key={tag.id}>
               <Button
                 type={tag.id === actived ? 'primary' : 'default'}
+                color={tag.id === actived ? 'geekblue' : undefined}
+                variant="solid"
                 onClick={() => {
                   onClick(tag.id);
                 }}

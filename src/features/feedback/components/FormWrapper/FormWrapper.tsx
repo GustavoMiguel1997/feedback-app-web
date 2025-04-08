@@ -2,14 +2,13 @@ import { Flex, Form, Button } from 'antd';
 import { useNavigate } from 'react-router';
 
 import ArrowIcon from '@/assets/shared/icon-arrow-left.svg';
-import { Centralize } from '@/components';
+import { Centralize, Icon } from '@/components';
 
 import styles from './styles.module.css';
 
-import { IconPlus } from '../../components';
-
 interface Props {
   submitLabel: string;
+  icon?: React.ReactNode;
   cancelLabel?: string;
   deleteLabel?: string;
   children: React.ReactNode;
@@ -20,6 +19,7 @@ interface Props {
 
 export function FormWrapper({
   submitLabel,
+  icon,
   cancelLabel,
   deleteLabel,
   children,
@@ -53,8 +53,7 @@ export function FormWrapper({
           className={styles.form}
           onFinish={onFinish}
         >
-          <IconPlus />
-
+          {icon ?? <Icon name="new" />}
           {children}
 
           <Form.Item label={null}>

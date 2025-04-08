@@ -1,4 +1,5 @@
 @import url('./tokens.css');
+@import url('./theme/override-ant.css');
 
 * {
   box-sizing: border-box;
@@ -56,22 +57,4 @@ a {
 ul,
 ol {
   list-style: none;
-}
-
-.flex-1 {
-  flex: 1;
-}
-
-.ant-select-dropdown {
-  padding: 0;
-}
-
-.ant-select-dropdown .ant-select-item:hover {
-  background-color: transparent;
-  color: #ad1fea !important;
-}
-
-.ant-btn-icon {
-  display: flex;
-  align-items: center;
 }

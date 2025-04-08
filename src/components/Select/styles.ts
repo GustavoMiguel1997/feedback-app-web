@@ -1,4 +1,4 @@
-import { colors } from '@/providers/antTheme';
+import { colors } from '@/theme/colors';
 
 export const optionStyle = {
   color: colors.textMuted,

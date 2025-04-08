@@ -2,7 +2,7 @@ import { Typography, Form, Input } from 'antd';
 
 import { Select } from '@/components';
 
-import { CustomLabel, IconPlus, FormWrapper } from '../../components';
+import { CustomLabel, FormWrapper } from '../../components';
 
 const { Title } = Typography;
 
@@ -20,34 +20,32 @@ export function NewFeedback() {
 
   return (
     <FormWrapper submitLabel="Add Feedback" onFinish={handleFinish}>
-      <IconPlus />
-
       <Title style={{ marginBottom: 48, marginTop: 24 }}>
         Create New Feedback
       </Title>
 
       <Form.Item
         name="title"
+        layout="vertical"
         label={
           <CustomLabel
             label="Feedback Title"
             description="Add a short, descriptive headline"
           />
         }
-        layout="vertical"
       >
         <Input />
       </Form.Item>
 
       <Form.Item
         name="category"
+        layout="vertical"
         label={
           <CustomLabel
             label="Category"
             description="Choose a category for your feedback"
           />
         }
-        layout="vertical"
       >
         <Select
           defaultValue="1"
@@ -59,6 +57,7 @@ export function NewFeedback() {
 
       <Form.Item
         name="defatil"
+        layout="vertical"
         label={
           <CustomLabel
             label="Feedback Detail"
@@ -66,7 +65,6 @@ export function NewFeedback() {
             etc."
           />
         }
-        layout="vertical"
       >
         <Input.TextArea rows={4} />
       </Form.Item>

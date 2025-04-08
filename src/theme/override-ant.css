@@ -1,0 +1,20 @@
+.ant-select-dropdown {
+  padding: 0;
+}
+
+.ant-select-dropdown .ant-select-item:hover {
+  background-color: transparent;
+  color: #ad1fea !important;
+}
+
+.ant-btn-icon {
+  display: flex;
+  align-items: center;
+}
+
+.ant-tag {
+  padding: 6px 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  width: max-content;
+}

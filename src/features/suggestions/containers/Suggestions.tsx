@@ -9,6 +9,7 @@ import {
   Roadmap,
   Tags,
   EmptyFeedbackList,
+  Feedback,
 } from '../components';
 
 const { useBreakpoint } = Grid;
@@ -21,6 +22,8 @@ const TAGS_MOCK = [
   { id: '5', label: 'Bug' },
   { id: '6', label: 'Feature' },
 ];
+
+const IS_EMPTY = false;
 
 export function Suggestions() {
   const screen = useBreakpoint();
@@ -48,7 +51,12 @@ export function Suggestions() {
       <Col xl={19} lg={18} md={24} sm={24} xs={24}>
         <Flex vertical gap={screen.md ? 26 : 12}>
           <Header onAddNewFeedback={handleAddFeedback} />
-          <EmptyFeedbackList onAddNewFeedback={handleAddFeedback} />
+
+          {IS_EMPTY ? (
+            <EmptyFeedbackList onAddNewFeedback={handleAddFeedback} />
+          ) : (
+            <Feedback />
+          )}
         </Flex>
       </Col>
     </Row>
