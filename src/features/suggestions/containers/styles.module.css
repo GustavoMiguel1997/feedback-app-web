@@ -1,5 +1,6 @@
 .suggestions {
   padding: 60px 100px;
+  margin: 0 !important;
 }
 
 .items > div {

@@ -17,4 +17,8 @@ export default defineConfig({
       include: '**/*.svg',
     }),
   ],
+
+  server: {
+    port: 3000,
+  },
 });
