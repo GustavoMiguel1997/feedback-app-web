@@ -9,14 +9,37 @@ import {
   Space,
   Divider,
 } from 'antd';
+import { AuthError } from 'firebase/auth';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
-import { registerWithEmail, loginWithGoogle } from '../services/firebaseAuth';
+import { useNotify } from '@/contexts/NotificationContext';
+
+import {
+  registerWithEmail,
+  loginWithGoogle,
+  firebaseErrorMessages,
+} from '../services/firebaseAuth';
 
 const { Title, Text } = Typography;
 
 export function Register() {
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const notify = useNotify();
+
+  const showErrorNotification = (error: AuthError) => {
+    const code = error.code;
+    const description =
+      firebaseErrorMessages[code] || 'Ocorreu um erro. Tente novamente.';
+
+    notify.error({
+      message: 'Erro ao fazer login',
+      description,
+      placement: 'topRight',
+    });
+  };
 
   const onFinish = async (values: {
     email: string;
@@ -31,10 +54,9 @@ export function Register() {
     setLoading(true);
     try {
       await registerWithEmail(values.email, values.password);
-      message.success('Cadastro realizado com sucesso!');
+      await navigate('/suggestions');
     } catch (error: any) {
-      console.error(error);
-      message.error('Erro ao cadastrar. Verifique os dados e tente novamente.');
+      showErrorNotification(error as AuthError);
     } finally {
       setLoading(false);
     }
@@ -44,10 +66,9 @@ export function Register() {
     setLoading(true);
     try {
       await loginWithGoogle();
-      message.success('Login com Google realizado!');
+      await navigate('/suggestions');
     } catch (error: any) {
-      console.error(error);
-      message.error('Erro ao fazer login com Google.');
+      showErrorNotification(error as AuthError);
     } finally {
       setLoading(false);
     }

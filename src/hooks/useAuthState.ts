@@ -10,15 +10,12 @@ export function useAuthState() {
     const auth = getAuth(firebaseApp);
 
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      console.log('AUTHE CHANGE');
-
       if (user) {
-        console.log('IS LOGGED');
         setUser(user);
+        redirectToLogin();
         return;
       }
 
-      console.log('USER SIGNED OUT');
       setUser(null);
     });
 
@@ -26,6 +23,12 @@ export function useAuthState() {
       unsubscribe();
     };
   }, []);
+
+  function redirectToLogin() {
+    if (location.pathname === '/' || location.pathname === '/login') {
+      window.location.href = '/suggestions';
+    }
+  }
 
   return user;
 }

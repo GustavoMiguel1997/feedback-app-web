@@ -11,6 +11,7 @@ import {
 } from 'antd';
 import type { AuthError } from 'firebase/auth';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import { useNotify } from '@/contexts/NotificationContext';
 
@@ -24,6 +25,7 @@ const { Title, Text } = Typography;
 
 export function Login() {
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const notify = useNotify();
 
@@ -43,7 +45,7 @@ export function Login() {
     setLoading(true);
     try {
       await loginWithEmail(values.email, values.password);
-      message.success('Login realizado com sucesso!');
+      await navigate('/suggestions');
     } catch (error) {
       showErrorNotification(error as AuthError);
     } finally {
