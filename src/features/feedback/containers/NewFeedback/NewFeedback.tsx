@@ -1,25 +1,57 @@
-import { Typography, Form, Input } from 'antd';
+import { Typography, Form, Input, FormInstance } from 'antd';
+import { useEffect, useRef } from 'react';
 
 import { Select } from '@/components';
+import { useUser } from '@/contexts/UserContext';
 
 import { CustomLabel, FormWrapper } from '../../components';
+import { createFeedback } from '../../services/feedbackService';
+import { EFeedbackCategory } from '../../types/feedback';
 
 const { Title } = Typography;
 
+interface FormValues {
+  title: string;
+  category: string;
+  detatil: string;
+}
+
 const OPTIONS_MOCK = [
-  { value: '1', label: 'Feature' },
-  { value: '2', label: 'Least Upvotes' },
-  { value: '3', label: 'Most Comments' },
-  { value: '4', label: 'Least Comments' },
+  { value: 'feature', label: 'Feature' },
+  { value: 'ui', label: 'UI' },
+  { value: 'ux', label: 'UX' },
+  { value: 'enhancement', label: 'Enhancement' },
+  { value: 'bug', label: 'Bug' },
 ];
 
 export function NewFeedback() {
-  function handleFinish() {
-    console.log('FINISH');
+  const formRef = useRef<FormInstance>(null);
+  const user = useUser();
+
+  useEffect(() => {
+    formRef.current?.setFieldsValue({ category: 'feature' });
+  }, []);
+
+  async function handleFinish(values: FormValues) {
+    if (!user) return;
+    if (!values.title || !values.detatil) return;
+
+    await createFeedback({
+      authorId: user.uid,
+      title: values.title,
+      category: EFeedbackCategory.FEATURE,
+      detail: values.detatil,
+    });
+
+    formRef.current?.resetFields();
   }
 
   return (
-    <FormWrapper submitLabel="Add Feedback" onFinish={handleFinish}>
+    <FormWrapper
+      submitLabel="Add Feedback"
+      ref={formRef}
+      onFinish={handleFinish}
+    >
       <Title style={{ marginBottom: 48, marginTop: 24 }}>
         Create New Feedback
       </Title>
@@ -48,15 +80,17 @@ export function NewFeedback() {
         }
       >
         <Select
-          defaultValue="1"
+          defaultValue="feature"
           width="100%"
           options={OPTIONS_MOCK}
-          onSelect={() => {}}
+          onSelect={(value) =>
+            formRef.current?.setFieldsValue({ category: value })
+          }
         />
       </Form.Item>
 
       <Form.Item
-        name="defatil"
+        name="detatil"
         layout="vertical"
         label={
           <CustomLabel

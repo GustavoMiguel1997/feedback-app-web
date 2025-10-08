@@ -10,15 +10,17 @@ import './style.css';
 
 interface Props {
   defaultValue?: string;
+  value?: string;
   options: DefaultOptionType[];
   prefix?: React.ReactNode;
   isTransparent?: boolean;
   width?: number | 'auto' | '100%';
-  onSelect: (value: string, option: DefaultOptionType) => void;
+  onSelect?: (value: string, option: DefaultOptionType) => void;
 }
 
 export function Select({
   defaultValue,
+  value,
   options,
   width = 'auto',
   prefix,
@@ -42,6 +44,7 @@ export function Select({
       variant={isTransparent ? 'borderless' : 'filled'}
       style={{ width }}
       defaultValue={defaultValue}
+      value={value}
       prefix={prefix}
       menuItemSelectedIcon={<CheckIcon />}
       suffixIcon={<ArrowDownIcon />}

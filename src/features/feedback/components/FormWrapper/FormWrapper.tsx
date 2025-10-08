@@ -1,4 +1,5 @@
-import { Flex, Form, Button } from 'antd';
+import { Flex, Form, Button, FormInstance } from 'antd';
+import { useImperativeHandle } from 'react';
 import { useNavigate } from 'react-router';
 
 import ArrowIcon from '@/assets/shared/icon-arrow-left.svg';
@@ -9,6 +10,7 @@ import styles from './styles.module.css';
 interface Props {
   submitLabel: string;
   icon?: React.ReactNode;
+  ref?: React.RefObject<FormInstance | null>;
   cancelLabel?: string;
   deleteLabel?: string;
   children: React.ReactNode;
@@ -17,21 +19,14 @@ interface Props {
   onDelete?: () => void;
 }
 
-export function FormWrapper({
-  submitLabel,
-  icon,
-  cancelLabel,
-  deleteLabel,
-  children,
-  onFinish,
-  onCancel,
-  onDelete,
-}: Props) {
+export function FormWrapper(props: Props) {
   const navigate = useNavigate();
   const [form] = Form.useForm();
 
+  useImperativeHandle(props.ref, () => form);
+
   function handleGoBack() {
-    if (onCancel) onCancel();
+    if (props.onCancel) props.onCancel();
     void navigate(-1);
   }
 
@@ -51,29 +46,29 @@ export function FormWrapper({
           form={form}
           layout="vertical"
           className={styles.form}
-          onFinish={onFinish}
+          onFinish={props.onFinish}
         >
-          {icon ?? <Icon name="new" />}
-          {children}
+          {props.icon ?? <Icon name="new" />}
+          {props.children}
 
           <Form.Item label={null}>
             <Flex gap={12} justify="end">
-              {onDelete && (
+              {props.onDelete && (
                 <Button
                   color="danger"
                   variant="solid"
-                  onClick={onDelete}
+                  onClick={props.onDelete}
                   style={{ marginRight: 'auto' }}
                 >
-                  {deleteLabel ?? 'Delete'}
+                  {props.deleteLabel ?? 'Delete'}
                 </Button>
               )}
 
               <Button color="blue" variant="solid" onClick={handleGoBack}>
-                {cancelLabel ?? 'Cancel'}
+                {props.cancelLabel ?? 'Cancel'}
               </Button>
               <Button type="primary" htmlType="submit">
-                {submitLabel}
+                {props.submitLabel}
               </Button>
             </Flex>
           </Form.Item>
