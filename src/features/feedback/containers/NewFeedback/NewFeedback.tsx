@@ -1,12 +1,13 @@
 import { Typography, Form, Input, FormInstance } from 'antd';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Select } from '@/components';
+import { useNotify } from '@/contexts/NotificationContext';
 import { useUser } from '@/contexts/UserContext';
 
 import { CustomLabel, FormWrapper } from '../../components';
 import { createFeedback } from '../../services/feedbackService';
-import { EFeedbackCategory } from '../../types/feedback';
+import { EFeedbackCategory } from '../../../../types/feedback';
 
 const { Title } = Typography;
 
@@ -26,7 +27,9 @@ const OPTIONS_MOCK = [
 
 export function NewFeedback() {
   const formRef = useRef<FormInstance>(null);
+  const [loading, setLoading] = useState(false);
   const user = useUser();
+  const notify = useNotify();
 
   useEffect(() => {
     formRef.current?.setFieldsValue({ category: 'feature' });
@@ -36,20 +39,37 @@ export function NewFeedback() {
     if (!user) return;
     if (!values.title || !values.detatil) return;
 
-    await createFeedback({
-      authorId: user.uid,
-      title: values.title,
-      category: EFeedbackCategory.FEATURE,
-      detail: values.detatil,
-    });
+    try {
+      setLoading(true);
 
-    formRef.current?.resetFields();
+      await createFeedback({
+        authorId: user.uid,
+        title: values.title,
+        category: EFeedbackCategory.FEATURE,
+        detail: values.detatil,
+      });
+
+      notify.success({
+        message: 'Feedback criado com sucesso',
+        placement: 'topRight',
+      });
+
+      formRef.current?.resetFields();
+    } catch (error) {
+      notify.error({
+        message: 'Erro ao criar feedback',
+        placement: 'topRight',
+      });
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <FormWrapper
       submitLabel="Add Feedback"
       ref={formRef}
+      isLoading={loading}
       onFinish={handleFinish}
     >
       <Title style={{ marginBottom: 48, marginTop: 24 }}>

@@ -5,25 +5,45 @@ import Comment from '@/assets/shared/icon-comments.svg';
 
 const { Title, Text } = Typography;
 
-export function Feedback() {
+interface Props {
+  title: string;
+  detail: string;
+  category: string;
+  upvotes: number;
+  comments: number;
+  hasUserUpvoted?: boolean;
+  onUpvote: () => void;
+}
+
+export function Feedback({
+  title,
+  detail,
+  category,
+  upvotes,
+  comments,
+  hasUserUpvoted,
+  onUpvote,
+}: Props) {
   return (
     <Card>
       <Flex gap={48}>
-        <Button style={{ padding: 0, height: 55, width: 45 }}>
+        <Button
+          type={hasUserUpvoted ? 'primary' : 'default'}
+          style={{ padding: 0, height: 55, width: 45 }}
+          onClick={onUpvote}
+        >
           <Flex vertical align="center" gap={6}>
             <ArrowUp />
-            <Text>112</Text>
+            <Text>{upvotes}</Text>
           </Flex>
         </Button>
 
         <Flex vertical gap={8}>
           <Title level={3} style={{ margin: 0 }}>
-            Add tags for solutions
+            {title}
           </Title>
-          <Text type="secondary">
-            Easier to search for solutions based on a specific stack.
-          </Text>
-          <Tag>Enhancement</Tag>
+          <Text type="secondary">{detail}</Text>
+          <Tag>{category}</Tag>
         </Flex>
 
         <Flex
@@ -33,7 +53,7 @@ export function Feedback() {
           style={{ marginLeft: 'auto' }}
         >
           <Comment />
-          <Text style={{ fontWeight: 600 }}>2</Text>
+          <Text style={{ fontWeight: 600 }}>{comments}</Text>
         </Flex>
       </Flex>
     </Card>

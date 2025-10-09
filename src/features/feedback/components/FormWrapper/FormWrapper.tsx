@@ -13,6 +13,7 @@ interface Props {
   ref?: React.RefObject<FormInstance | null>;
   cancelLabel?: string;
   deleteLabel?: string;
+  isLoading?: boolean;
   children: React.ReactNode;
   onFinish: () => void;
   onCancel?: () => void;
@@ -64,10 +65,19 @@ export function FormWrapper(props: Props) {
                 </Button>
               )}
 
-              <Button color="blue" variant="solid" onClick={handleGoBack}>
+              <Button
+                color="blue"
+                variant="solid"
+                onClick={handleGoBack}
+                loading={props.isLoading}
+              >
                 {props.cancelLabel ?? 'Cancel'}
               </Button>
-              <Button type="primary" htmlType="submit">
+              <Button
+                type="primary"
+                htmlType="submit"
+                loading={props.isLoading}
+              >
                 {props.submitLabel}
               </Button>
             </Flex>

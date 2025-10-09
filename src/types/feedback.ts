@@ -1,3 +1,5 @@
+import { Timestamp } from 'firebase/firestore';
+
 export enum EFeedbackCategory {
   FEATURE = 'feature',
   UI = 'ui',
@@ -19,4 +21,7 @@ export interface TFeedback {
   category: EFeedbackCategory;
   status: EFeedBackStatus.SUGGESTION;
   detail: string;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+  upvoteCount: number;
 }
