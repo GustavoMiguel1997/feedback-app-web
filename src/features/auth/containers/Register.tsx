@@ -1,25 +1,20 @@
-import { GoogleOutlined, MailOutlined, LockOutlined } from '@ant-design/icons';
+
+import { GoogleOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
 import {
-  Form,
-  Input,
   Button,
   Card,
-  Typography,
+  Divider,
+  Form,
+  Input,
   message,
   Space,
-  Divider,
+  Typography,
 } from 'antd';
-import { AuthError } from 'firebase/auth';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { useNotify } from '@/contexts/NotificationContext';
-
-import {
-  registerWithEmail,
-  loginWithGoogle,
-  firebaseErrorMessages,
-} from '../services/firebaseAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 const { Title, Text } = Typography;
 
@@ -28,11 +23,13 @@ export function Register() {
   const navigate = useNavigate();
 
   const notify = useNotify();
+  const { register, loginWithGoogle } = useAuth();
 
-  const showErrorNotification = (error: AuthError) => {
-    const code = error.code;
+  const showErrorNotification = (error: unknown) => {
     const description =
-      firebaseErrorMessages[code] || 'Ocorreu um erro. Tente novamente.';
+      error instanceof Error
+        ? error.message
+        : 'Ocorreu um erro. Tente novamente.';
 
     notify.error({
       message: 'Erro ao fazer login',
@@ -53,10 +50,10 @@ export function Register() {
 
     setLoading(true);
     try {
-      await registerWithEmail(values.email, values.password);
+      await register(values.email, values.password);
       await navigate('/suggestions');
-    } catch (error: any) {
-      showErrorNotification(error as AuthError);
+    } catch (error) {
+      showErrorNotification(error);
     } finally {
       setLoading(false);
     }
@@ -67,8 +64,8 @@ export function Register() {
     try {
       await loginWithGoogle();
       await navigate('/suggestions');
-    } catch (error: any) {
-      showErrorNotification(error as AuthError);
+    } catch (error) {
+      showErrorNotification(error);
     } finally {
       setLoading(false);
     }
@@ -100,7 +97,15 @@ export function Register() {
 
           <Form
             layout="vertical"
-            onFinish={onFinish}
+            onFinish={(values) =>
+              void onFinish(
+                values as {
+                  email: string;
+                  password: string;
+                  confirmPassword: string;
+                },
+              )
+            }
             requiredMark={false}
             autoComplete="off"
           >
@@ -159,7 +164,7 @@ export function Register() {
 
           <Button
             icon={<GoogleOutlined />}
-            onClick={handleGoogleLogin}
+            onClick={() => void handleGoogleLogin()}
             block
             size="large"
           >

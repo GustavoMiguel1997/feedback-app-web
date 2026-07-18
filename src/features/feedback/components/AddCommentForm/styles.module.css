@@ -1,0 +1,83 @@
+.formContainer {
+  background: var(--color-white);
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.replyingToLabel {
+  font-size: 0.875rem;
+  color: var(--color-blue-600);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.textarea {
+  width: 100%;
+  resize: none;
+  border: 1px solid var(--color-blue-200);
+  border-radius: 5px;
+  padding: 1rem;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.textarea:focus {
+  border-color: var(--color-blue-600);
+  box-shadow: none;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.charCount {
+  font-size: 0.875rem;
+  color: var(--color-blue-400);
+}
+
+.charCountError {
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.loginPrompt {
+  background: var(--color-white);
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.loginPrompt p {
+  color: var(--color-blue-400);
+  margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .formContainer {
+    padding: 1rem;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+}

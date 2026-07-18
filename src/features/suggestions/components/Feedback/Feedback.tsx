@@ -3,6 +3,8 @@ import { Button, Flex, Typography, Tag, Card } from 'antd';
 import ArrowUp from '@/assets/shared/icon-arrow-up.svg';
 import Comment from '@/assets/shared/icon-comments.svg';
 
+import './styles.module.css';
+
 const { Title, Text } = Typography;
 
 interface Props {
@@ -13,6 +15,7 @@ interface Props {
   comments: number;
   hasUserUpvoted?: boolean;
   onUpvote: () => void;
+  onOpen?: () => void;
 }
 
 export function Feedback({
@@ -23,23 +26,45 @@ export function Feedback({
   comments,
   hasUserUpvoted,
   onUpvote,
+  onOpen,
 }: Props) {
   return (
-    <Card>
+    <Card
+      hoverable={!!onOpen}
+      onClick={onOpen}
+      style={onOpen ? { cursor: 'pointer' } : undefined}
+    >
       <Flex gap={48}>
         <Button
-          type={hasUserUpvoted ? 'primary' : 'default'}
-          style={{ padding: 0, height: 55, width: 45 }}
-          onClick={onUpvote}
+          aria-label={hasUserUpvoted ? 'Remove upvote' : 'Upvote'}
+          aria-pressed={hasUserUpvoted}
+          className={hasUserUpvoted ? 'upvoteButtonActive' : ''}
+          style={{
+            padding: 0,
+            height: 55,
+            width: 45,
+            background: hasUserUpvoted ? '#4661e6' : '',
+          }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onUpvote();
+          }}
         >
           <Flex vertical align="center" gap={6}>
             <ArrowUp />
-            <Text>{upvotes}</Text>
+            <Text style={{ color: hasUserUpvoted ? '#fff' : 'var(--accent)' }}>
+              {upvotes}
+            </Text>
           </Flex>
         </Button>
 
         <Flex vertical gap={8}>
-          <Title level={3} style={{ margin: 0 }}>
+          <Title
+            level={3}
+            style={{
+              margin: 0,
+            }}
+          >
             {title}
           </Title>
           <Text type="secondary">{detail}</Text>

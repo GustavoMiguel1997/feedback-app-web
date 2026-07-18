@@ -7,6 +7,28 @@
   flex: 1;
 }
 
+.mobileBar {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #28a0f7 0%, #a337f6 55%, #e84d70 100%);
+  border-radius: 10px;
+  padding: 16px 24px;
+  color: #fff;
+}
+
+.mobileBrand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.mobileTagline {
+  font-size: 0.8125rem;
+  opacity: 0.85;
+  color: #fff;
+}
+
 @media (max-width: 992px) {
   .suggestions {
     padding: 25px 40px;

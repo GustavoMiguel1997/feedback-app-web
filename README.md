@@ -1,56 +1,77 @@
-# React + TypeScript + Vite
+# Feedback App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação de feedback desenvolvida com React, TypeScript e Firebase, seguindo princípios de Clean Architecture.
 
-Currently, two official plugins are available:
+## 🚀 Início Rápido
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+# Instalar dependências
+npm install
 
-## Expanding the ESLint configuration
+# Configurar variáveis de ambiente
+cp .env.example .env
+# Edite o .env com suas credenciais do Firebase
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# Iniciar servidor de desenvolvimento
+npm run dev
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-});
+# Executar testes
+npm test
+
+# Build de produção
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📚 Documentação
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+- **[Quick Start](docs/QUICK_START.md)** - Guia rápido para começar a desenvolver
+- **[Arquitetura](docs/ARCHITECTURE.md)** - Visão geral da arquitetura do projeto
+- **[Instruções de Arquitetura](docs/ARCHITECTURE_INSTRUCTIONS.md)** - Diretrizes e regras de arquitetura
+- **[Checklist de Arquitetura](docs/ARCHITECTURE_CHECKLIST.md)** - Lista de verificação para validação
+- **[Challenge](docs/challenge.md)** - Descrição do desafio Frontend Mentor
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-});
+## 🏗️ Stack Tecnológica
+
+- **React 19** - Framework UI
+- **TypeScript 5.7** - Tipagem estática
+- **Vite** - Build tool
+- **Firebase** - Backend (Firestore + Auth)
+- **TanStack Query** - Gerenciamento de estado do servidor
+- **Ant Design** - Biblioteca de componentes
+- **React Hook Form + Zod** - Gerenciamento e validação de formulários
+- **Vitest** - Framework de testes
+
+## 🎯 Recursos
+
+- ✅ Clean Architecture com Domain-Driven Design
+- ✅ Autenticação com Firebase
+- ✅ CRUD de Feedbacks
+- ✅ Sistema de Upvotes
+- ✅ Sistema de Comentários com Replies
+- ✅ Validação de formulários
+- ✅ Testes unitários
+- ✅ TypeScript strict mode
+- ✅ ESLint com regras customizadas
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── domain/              # Entidades e interfaces (camada de domínio)
+├── application/         # Casos de uso (lógica de negócio)
+├── infrastructure/      # Implementações (Firebase, APIs)
+├── features/            # Features da aplicação (UI)
+├── hooks/               # React hooks customizados
+├── contexts/            # Context API
+├── components/          # Componentes compartilhados
+└── types/               # Tipos e schemas
 ```
 
-http://colormind.io/
+## 🔗 Links Úteis
+
+- [Frontend Mentor Challenge](https://www.frontendmentor.io/challenges/product-feedback-app-wbvUYqjR6)
+- [Color Palette](http://colormind.io/)
+
+---
+
+Desenvolvido como parte do desafio [Product Feedback App](https://www.frontendmentor.io/challenges/product-feedback-app-wbvUYqjR6) do Frontend Mentor.

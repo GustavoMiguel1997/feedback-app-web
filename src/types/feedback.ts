@@ -19,7 +19,7 @@ export interface TFeedback {
   authorId: string;
   title: string;
   category: EFeedbackCategory;
-  status: EFeedBackStatus.SUGGESTION;
+  status: EFeedBackStatus;
   detail: string;
   createdAt: Timestamp;
   updatedAt: Timestamp;

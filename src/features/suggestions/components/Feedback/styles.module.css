@@ -2,3 +2,7 @@
   background-color: var(--base);
   width: 100%;
 }
+
+.upvoteButtonActive svg path {
+  stroke: #fff;
+}

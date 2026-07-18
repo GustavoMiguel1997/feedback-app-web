@@ -1,9 +1,14 @@
-import { Flex, Form, Button, FormInstance } from 'antd';
+
+import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
+import { Button, Dropdown, Flex, Form, FormInstance } from 'antd';
+import type { MenuProps } from 'antd';
 import { useImperativeHandle } from 'react';
 import { useNavigate } from 'react-router';
 
 import ArrowIcon from '@/assets/shared/icon-arrow-left.svg';
 import { Centralize, Icon } from '@/components';
+import { useUser } from '@/contexts/UserContext';
+import { useAuth } from '@/hooks/useAuth';
 
 import styles from './styles.module.css';
 
@@ -22,6 +27,8 @@ interface Props {
 
 export function FormWrapper(props: Props) {
   const navigate = useNavigate();
+  const user = useUser();
+  const { logout } = useAuth();
   const [form] = Form.useForm();
 
   useImperativeHandle(props.ref, () => form);
@@ -31,17 +38,58 @@ export function FormWrapper(props: Props) {
     void navigate(-1);
   }
 
+  const handleLogout = async () => {
+    try {
+      await logout();
+      window.location.href = '/login';
+    } catch (error) {
+      console.error('Erro ao fazer logout:', error);
+    }
+  };
+
+  const menuItems: MenuProps['items'] = [
+    {
+      key: 'user-info',
+      label: (
+        <div>
+          <div style={{ fontWeight: 'bold' }}>
+            {user?.displayName ?? 'Usuário'}
+          </div>
+          <div style={{ fontSize: '12px', color: '#647196' }}>
+            {user?.email}
+          </div>
+        </div>
+      ),
+      disabled: true,
+    },
+    {
+      type: 'divider',
+    },
+    {
+      key: 'logout',
+      label: 'Sair',
+      icon: <LogoutOutlined />,
+      onClick: () => void handleLogout(),
+      danger: true,
+    },
+  ];
+
   return (
     <Centralize>
       <Flex vertical>
-        <Button
-          type="link"
-          style={{ marginRight: 'auto' }}
-          icon={<ArrowIcon />}
-          onClick={handleGoBack}
-        >
-          Go back
-        </Button>
+        <Flex justify="space-between" align="center" style={{ width: '100%' }}>
+          <Button type="link" icon={<ArrowIcon />} onClick={handleGoBack}>
+            Go back
+          </Button>
+
+          {user && (
+            <Dropdown menu={{ items: menuItems }} trigger={['click']}>
+              <Button icon={<UserOutlined />} size="small">
+                {user.displayName ?? user.email?.split('@')[0]}
+              </Button>
+            </Dropdown>
+          )}
+        </Flex>
 
         <Form
           form={form}
