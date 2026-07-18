@@ -1,0 +1,122 @@
+.commentItem {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--color-white);
+  border-radius: 10px;
+}
+
+.commentReply {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  padding-left: 3rem;
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.commentContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.commentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.authorInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.authorName {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--color-blue-700);
+  margin: 0;
+}
+
+.authorUsername {
+  font-size: 0.875rem;
+  color: var(--color-blue-400);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.replyButton,
+.deleteButton {
+  background: none;
+  border: none;
+  color: var(--color-blue-600);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.2s;
+}
+
+.replyButton:hover {
+  text-decoration: underline;
+}
+
+.deleteButton {
+  color: var(--color-red);
+}
+
+.deleteButton:hover {
+  color: var(--color-red);
+  opacity: 0.8;
+}
+
+.commentText {
+  font-size: 0.9375rem;
+  color: var(--color-blue-400);
+  line-height: 1.5;
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.replyingTo {
+  color: var(--color-purple);
+  font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .commentItem,
+  .commentReply {
+    padding: 1rem;
+  }
+
+  .commentReply {
+    padding-left: 2rem;
+  }
+
+  .authorInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .commentHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    align-self: flex-end;
+  }
+}

@@ -1,38 +1,48 @@
-import { GoogleOutlined, MailOutlined, LockOutlined } from '@ant-design/icons';
+import { GoogleOutlined, LockOutlined, MailOutlined } from '@ant-design/icons';
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
-  Form,
-  Input,
   Button,
   Card,
-  Typography,
+  Divider,
+  Form,
+  Input,
   message,
   Space,
-  Divider,
+  Typography,
 } from 'antd';
-import type { AuthError } from 'firebase/auth';
 import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
 import { useNotify } from '@/contexts/NotificationContext';
-
-import {
-  firebaseErrorMessages,
-  loginWithEmail,
-  loginWithGoogle,
-} from '../services/firebaseAuth';
+import { useAuth } from '@/hooks/useAuth';
+import { authSchema, AuthFormData } from '@/types/schemas';
 
 const { Title, Text } = Typography;
 
 export function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-
   const notify = useNotify();
+  const { login, loginWithGoogle } = useAuth();
 
-  const showErrorNotification = (error: AuthError) => {
-    const code = error.code;
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<AuthFormData>({
+    resolver: zodResolver(authSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+    },
+  });
+
+  const showErrorNotification = (error: unknown) => {
     const description =
-      firebaseErrorMessages[code] || 'Ocorreu um erro. Tente novamente.';
+      error instanceof Error
+        ? error.message
+        : 'Ocorreu um erro. Tente novamente.';
 
     notify.error({
       message: 'Erro ao fazer login',
@@ -41,13 +51,13 @@ export function Login() {
     });
   };
 
-  const onFinish = async (values: { email: string; password: string }) => {
+  const onSubmit = async (values: AuthFormData) => {
     setLoading(true);
     try {
-      await loginWithEmail(values.email, values.password);
+      await login(values.email, values.password);
       await navigate('/suggestions');
     } catch (error) {
-      showErrorNotification(error as AuthError);
+      showErrorNotification(error);
     } finally {
       setLoading(false);
     }
@@ -58,9 +68,8 @@ export function Login() {
     try {
       await loginWithGoogle();
       message.success('Login com Google realizado!');
-    } catch (error: any) {
-      console.error(error);
-      message.error('Erro ao fazer login com Google.');
+    } catch (error) {
+      showErrorNotification(error);
     } finally {
       setLoading(false);
     }
@@ -93,36 +102,43 @@ export function Login() {
             layout="vertical"
             requiredMark={false}
             autoComplete="off"
-            onFinish={(values: { email: string; password: string }) =>
-              void onFinish(values)
-            }
+            onFinish={() => void handleSubmit(onSubmit)()}
           >
-            <Form.Item
+            <Controller
               name="email"
-              label="E-mail"
-              rules={[
-                { required: true, message: 'Por favor insira seu e-mail!' },
-                { type: 'email', message: 'Digite um e-mail válido!' },
-              ]}
-            >
-              <Input
-                prefix={<MailOutlined />}
-                placeholder="seuemail@exemplo.com"
-              />
-            </Form.Item>
+              control={control}
+              render={({ field }) => (
+                <Form.Item
+                  label="E-mail"
+                  validateStatus={errors.email ? 'error' : ''}
+                  help={errors.email?.message}
+                >
+                  <Input
+                    {...field}
+                    prefix={<MailOutlined />}
+                    placeholder="seuemail@exemplo.com"
+                  />
+                </Form.Item>
+              )}
+            />
 
-            <Form.Item
+            <Controller
               name="password"
-              label="Senha"
-              rules={[
-                { required: true, message: 'Por favor insira sua senha!' },
-              ]}
-            >
-              <Input.Password
-                prefix={<LockOutlined />}
-                placeholder="Sua senha"
-              />
-            </Form.Item>
+              control={control}
+              render={({ field }) => (
+                <Form.Item
+                  label="Senha"
+                  validateStatus={errors.password ? 'error' : ''}
+                  help={errors.password?.message}
+                >
+                  <Input.Password
+                    {...field}
+                    prefix={<LockOutlined />}
+                    placeholder="Sua senha"
+                  />
+                </Form.Item>
+              )}
+            />
 
             <Button
               type="primary"

@@ -1,0 +1,145 @@
+.container {
+  max-width: 1110px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--color-blue-800, #373f68);
+  color: #fff;
+  border-radius: 10px;
+  padding: 1.25rem 1.75rem;
+}
+
+.topbarTitles {
+  display: flex;
+  flex-direction: column;
+}
+
+.back {
+  color: #fff;
+  font-weight: 700;
+  padding: 0;
+}
+
+.title {
+  color: #fff !important;
+  margin: 0 !important;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.columnHeader {
+  margin-bottom: 0.25rem;
+}
+
+.columnTitle {
+  margin: 0 !important;
+}
+
+.columnSubtitle {
+  color: var(--color-blue-400, #647196);
+}
+
+.card {
+  border-top-width: 6px;
+  border-top-style: solid;
+  border-radius: 8px;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.statusLabel {
+  color: var(--color-blue-400, #647196);
+  text-transform: capitalize;
+}
+
+.cardTitle {
+  margin: 0 0 0.25rem 0 !important;
+  cursor: pointer;
+}
+
+.cardTitle:hover {
+  color: var(--color-blue-400, #4661e6);
+}
+
+.cardDetail {
+  color: var(--color-blue-400, #647196);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.tag {
+  width: fit-content;
+  background: var(--color-blue-50, #f2f4ff);
+  color: var(--color-blue-600, #4661e6);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.upvote {
+  padding: 4px 12px;
+  height: auto;
+  background: var(--color-blue-50, #f2f4ff);
+  font-weight: 700;
+}
+
+.upvoteActive {
+  background: #4661e6;
+  color: #fff;
+}
+
+.comments {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.empty {
+  color: var(--color-blue-400, #647196);
+}
+
+/* Tablet and mobile: stack columns */
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}

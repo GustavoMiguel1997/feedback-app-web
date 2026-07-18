@@ -1,21 +1,19 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Typography, Form, Input, FormInstance } from 'antd';
 import { useEffect, useRef, useState } from 'react';
+import { useForm, Controller } from 'react-hook-form';
 
+import { createFeedback as createFeedbackUseCase } from '@/application/useCases';
 import { Select } from '@/components';
 import { useNotify } from '@/contexts/NotificationContext';
 import { useUser } from '@/contexts/UserContext';
+import { FeedbackCategory } from '@/domain/models/Feedback';
+import { feedbackRepository } from '@/infrastructure/firebase';
+import { feedbackSchema, FeedbackFormData } from '@/types/schemas';
 
 import { CustomLabel, FormWrapper } from '../../components';
-import { createFeedback } from '../../services/feedbackService';
-import { EFeedbackCategory } from '../../../../types/feedback';
 
 const { Title } = Typography;
-
-interface FormValues {
-  title: string;
-  category: string;
-  detatil: string;
-}
 
 const OPTIONS_MOCK = [
   { value: 'feature', label: 'Feature' },
@@ -31,22 +29,37 @@ export function NewFeedback() {
   const user = useUser();
   const notify = useNotify();
 
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+    reset,
+    setValue,
+  } = useForm<FeedbackFormData>({
+    resolver: zodResolver(feedbackSchema),
+    defaultValues: {
+      title: '',
+      category: FeedbackCategory.FEATURE,
+      detail: '',
+    },
+  });
+
   useEffect(() => {
     formRef.current?.setFieldsValue({ category: 'feature' });
   }, []);
 
-  async function handleFinish(values: FormValues) {
+  async function onSubmit(values: FeedbackFormData) {
     if (!user) return;
-    if (!values.title || !values.detatil) return;
 
     try {
       setLoading(true);
 
-      await createFeedback({
+      // Call use case instead of service directly
+      await createFeedbackUseCase(feedbackRepository, {
         authorId: user.uid,
         title: values.title,
-        category: EFeedbackCategory.FEATURE,
-        detail: values.detatil,
+        category: values.category as FeedbackCategory,
+        detail: values.detail,
       });
 
       notify.success({
@@ -54,10 +67,13 @@ export function NewFeedback() {
         placement: 'topRight',
       });
 
+      reset();
       formRef.current?.resetFields();
     } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Erro ao criar feedback';
       notify.error({
-        message: 'Erro ao criar feedback',
+        message,
         placement: 'topRight',
       });
     } finally {
@@ -70,58 +86,82 @@ export function NewFeedback() {
       submitLabel="Add Feedback"
       ref={formRef}
       isLoading={loading}
-      onFinish={handleFinish}
+      onFinish={() => void handleSubmit(onSubmit)()}
     >
       <Title style={{ marginBottom: 48, marginTop: 24 }}>
         Create New Feedback
       </Title>
 
-      <Form.Item
+      <Controller
         name="title"
-        layout="vertical"
-        label={
-          <CustomLabel
-            label="Feedback Title"
-            description="Add a short, descriptive headline"
-          />
-        }
-      >
-        <Input />
-      </Form.Item>
+        control={control}
+        render={({ field }) => (
+          <Form.Item
+            layout="vertical"
+            label={
+              <CustomLabel
+                label="Feedback Title"
+                description="Add a short, descriptive headline"
+              />
+            }
+            validateStatus={errors.title ? 'error' : ''}
+            help={errors.title?.message}
+          >
+            <Input {...field} />
+          </Form.Item>
+        )}
+      />
 
-      <Form.Item
+      <Controller
         name="category"
-        layout="vertical"
-        label={
-          <CustomLabel
-            label="Category"
-            description="Choose a category for your feedback"
-          />
-        }
-      >
-        <Select
-          defaultValue="feature"
-          width="100%"
-          options={OPTIONS_MOCK}
-          onSelect={(value) =>
-            formRef.current?.setFieldsValue({ category: value })
-          }
-        />
-      </Form.Item>
+        control={control}
+        render={({ field }) => (
+          <Form.Item
+            layout="vertical"
+            label={
+              <CustomLabel
+                label="Category"
+                description="Choose a category for your feedback"
+              />
+            }
+            validateStatus={errors.category ? 'error' : ''}
+            help={errors.category?.message}
+          >
+            <Select
+              value={field.value}
+              defaultValue="feature"
+              width="100%"
+              options={OPTIONS_MOCK}
+              onSelect={(value) => {
+                field.onChange(value);
+                setValue('category', value as FeedbackCategory);
+                formRef.current?.setFieldsValue({ category: value });
+              }}
+            />
+          </Form.Item>
+        )}
+      />
 
-      <Form.Item
-        name="detatil"
-        layout="vertical"
-        label={
-          <CustomLabel
-            label="Feedback Detail"
-            description="Include any specific comments on what should be improved, added,
+      <Controller
+        name="detail"
+        control={control}
+        render={({ field }) => (
+          <Form.Item
+            layout="vertical"
+            label={
+              <CustomLabel
+                label="Feedback Detail"
+                description="Include any specific comments on what should be improved, added,
             etc."
-          />
-        }
-      >
-        <Input.TextArea rows={4} />
-      </Form.Item>
+              />
+            }
+            validateStatus={errors.detail ? 'error' : ''}
+            help={errors.detail?.message}
+          >
+            <Input.TextArea rows={4} {...field} />
+          </Form.Item>
+        )}
+      />
     </FormWrapper>
   );
 }

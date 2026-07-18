@@ -4,12 +4,24 @@ import styles from './styles.module.css';
 
 const { Title, Text } = Typography;
 
-export function Roadmap() {
+interface Props {
+  planned?: number;
+  inProgress?: number;
+  live?: number;
+  onView?: () => void;
+}
+
+export function Roadmap({
+  planned = 0,
+  inProgress = 0,
+  live = 0,
+  onView,
+}: Props) {
   return (
     <Card>
       <Flex className={styles.block} align="baseline" justify="space-between">
         <Title level={3}>Roadmap</Title>
-        <Button className={styles.button} type="link">
+        <Button className={styles.button} type="link" onClick={onView}>
           View
         </Button>
       </Flex>
@@ -19,7 +31,7 @@ export function Roadmap() {
           <Flex align="baseline" justify="space-between">
             <Text type="secondary">Planned</Text>
             <Text type="secondary" strong>
-              2
+              {planned}
             </Text>
           </Flex>
         </li>
@@ -28,7 +40,7 @@ export function Roadmap() {
           <Flex align="baseline" justify="space-between">
             <Text type="secondary">In-Progress</Text>
             <Text type="secondary" strong>
-              2
+              {inProgress}
             </Text>
           </Flex>
         </li>
@@ -37,7 +49,7 @@ export function Roadmap() {
           <Flex align="baseline" justify="space-between">
             <Text type="secondary">Live</Text>
             <Text type="secondary" strong>
-              2
+              {live}
             </Text>
           </Flex>
         </li>

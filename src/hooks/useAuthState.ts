@@ -1,22 +1,21 @@
-import { getAuth, onAuthStateChanged, User } from 'firebase/auth';
 import { useEffect, useState } from 'react';
 
-import firebaseApp from '../firebase';
+import { AuthUser } from '@/domain/models/User';
+import { authRepository } from '@/infrastructure/firebase';
 
+/**
+ * Subscribes to the auth state. Redirects are handled declaratively by the
+ * route guards (ProtectedRoute / PublicOnlyRoute), so this hook only exposes
+ * the current user and whether the initial auth check is still in flight.
+ */
 export function useAuthState() {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const auth = getAuth(firebaseApp);
-
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setUser(user);
-        redirectToLogin();
-        return;
-      }
-
-      setUser(null);
+    const unsubscribe = authRepository.onAuthChange((nextUser) => {
+      setUser(nextUser);
+      setIsLoading(false);
     });
 
     return () => {
@@ -24,11 +23,5 @@ export function useAuthState() {
     };
   }, []);
 
-  function redirectToLogin() {
-    if (location.pathname === '/' || location.pathname === '/login') {
-      window.location.href = '/suggestions';
-    }
-  }
-
-  return user;
+  return { user, isLoading };
 }

@@ -1,0 +1,160 @@
+.container {
+  max-width: 730px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.backButton {
+  color: var(--color-blue-400);
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.5rem 0;
+}
+
+.backButton:hover {
+  color: var(--color-blue-600);
+  text-decoration: underline;
+}
+
+.feedbackCard {
+  border-radius: 10px;
+}
+
+.feedbackContent {
+  width: 100%;
+}
+
+.upvoteButton {
+  padding: 0.5rem 0.75rem;
+  height: auto;
+  min-width: 40px;
+  border-radius: 10px;
+  align-self: flex-start;
+  background: var(--color-blue-50);
+  color: var(--color-blue-600);
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.upvoteButtonActive {
+  background: var(--color-blue-600);
+  color: #fff;
+}
+
+.upvoteButton:active,
+.upvoteButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-blue-200);
+}
+
+.upvoteCount {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--color-blue-700);
+}
+
+.feedbackInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.feedbackTitle {
+  margin: 0 !important;
+  font-size: 1.125rem;
+  color: var(--color-blue-700);
+  word-wrap: break-word;
+}
+
+.feedbackDescription {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-blue-400);
+}
+
+.feedbackTag {
+  width: fit-content;
+  background: var(--color-blue-50);
+  color: var(--color-blue-600);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.commentCount {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.commentIcon {
+  width: 18px;
+  height: 16px;
+}
+
+.commentCountText {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-blue-700);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .feedbackContent {
+    flex-wrap: wrap;
+  }
+
+  .commentCount {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .container {
+    padding: 1rem 0.75rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .feedbackContent {
+    gap: 16px;
+  }
+
+  .feedbackTitle {
+    font-size: 1rem;
+  }
+
+  .feedbackDescription {
+    font-size: 0.875rem;
+  }
+}
